@@ -3,184 +3,743 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MoleculeXR — Interactive VR Molecular Dynamics CURE</title>
+  <title>Anna K. Manukyan, Ph.D. — Computational Chemist & STEM Educator</title>
+  <meta name="description" content="Anna K. Manukyan, Ph.D. Associate Professor of Chemistry, CUNY Hostos. Computational molecular biophysics, VR in STEM education, CURE design, NIH Visiting Scientist.">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; color: #2d2d2d; }
-
-    /* Header */
-    header {
-      background: #1B3A5C;
-      color: white;
-      padding: 60px 40px;
-      text-align: center;
+    :root {
+      --navy:   #0F2740;
+      --navy2:  #1B3A5C;
+      --teal:   #2A7B8C;
+      --teal2:  #1D6475;
+      --gold:   #E8A838;
+      --gold2:  #C9901F;
+      --white:  #ffffff;
+      --off:    #F7F8FA;
+      --light:  #EEF1F5;
+      --border: #DDE2EA;
+      --text:   #1A1F2E;
+      --muted:  #5C6478;
+      --small:  #8A92A6;
     }
-    header h1 { font-size: 3em; margin-bottom: 10px; }
-    header p  { font-size: 1.3em; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--off); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
 
-    /* Nav */
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--light); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* ── NAV ── */
     nav {
-      background: #2A7B8C;
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      padding: 14px;
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px; height: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    nav a { color: white; text-decoration: none; font-weight: bold; font-size: 1em; }
-    nav a:hover { text-decoration: underline; }
+    .nav-logo {
+      color: var(--white); font-size: 15px; font-weight: 700;
+      letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
 
-    /* Sections */
-    section { padding: 60px 40px; max-width: 900px; margin: 0 auto; }
-    h2 { color: #1B3A5C; font-size: 1.8em; margin-bottom: 16px; border-bottom: 3px solid #E8A838; padding-bottom: 8px; }
-    p  { line-height: 1.7; margin-bottom: 14px; font-size: 1.05em; }
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 80px 60px 72px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: 45%; background: linear-gradient(135deg, rgba(42,123,140,0.12) 0%, rgba(232,168,56,0.06) 100%);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-inner { max-width: 1060px; margin: 0 auto; position: relative; display: flex; align-items: center; gap: 56px; }
+    .avatar-wrap { flex-shrink: 0; }
+    .avatar {
+      width: 130px; height: 130px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--navy2) 100%);
+      border: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px; font-weight: 700; color: var(--white);
+      box-shadow: 0 0 0 6px rgba(232,168,56,0.15);
+    }
+    .hero h1 { color: var(--white); font-size: 32px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .hero .credentials { color: var(--gold); font-size: 14px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .hero .position { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 20px; }
+    .hero .bio { color: rgba(255,255,255,0.82); font-size: 15px; line-height: 1.78; max-width: 580px; margin-bottom: 24px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .hbadge {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 500;
+      padding: 5px 14px; border-radius: 20px; letter-spacing: 0.2px;
+    }
+    .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hlink {
+      display: flex; align-items: center; gap: 7px;
+      padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      transition: all 0.18s;
+    }
+    .hlink-primary { background: var(--gold); color: var(--navy); }
+    .hlink-primary:hover { background: var(--gold2); }
+    .hlink-secondary { border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.9); }
+    .hlink-secondary:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* Cards */
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-    .card { background: #f4f6f8; border-left: 4px solid #2A7B8C; padding: 20px; border-radius: 4px; }
-    .card h3 { color: #1B3A5C; margin-bottom: 8px; }
-    .card p  { font-size: 0.95em; margin: 0; }
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--navy2);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 3px solid var(--gold);
+    }
+    .stats-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; justify-content: space-around;
+      padding: 20px 60px;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 26px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
 
-    /* Buttons */
+    /* ── SECTIONS ── */
+    .section { padding: 72px 60px; }
+    .section-inner { max-width: 1060px; margin: 0 auto; }
+    .section-alt { background: var(--white); }
+    .section-dark { background: var(--navy); }
+    .sh { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+    .sh-line { width: 3px; height: 28px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+    .sh h2 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+    .sh-dark h2 { color: var(--white); }
+
+    /* ── RESEARCH GRID ── */
+    .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .r-card {
+      background: var(--off); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px;
+      border-top: 3px solid var(--teal);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .r-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .r-icon { width: 40px; height: 40px; border-radius: 8px; background: #E1F5EE; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .r-icon svg { width: 20px; height: 20px; }
+    .r-card h4 { font-size: 14px; font-weight: 700; color: var(--navy2); margin-bottom: 8px; }
+    .r-card p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 6px; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 32px; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -25px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--white); border: 2.5px solid var(--teal);
+    }
+    .tl-item.featured::before { background: var(--gold); border-color: var(--gold); }
+    .tl-date { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+    .tl-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .tl-org { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PUBLICATIONS ── */
+    .pub-item {
+      background: var(--off); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 22px; margin-bottom: 12px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .pub-item:hover { border-color: var(--teal); }
+    .pub-year-badge {
+      flex-shrink: 0; font-size: 11px; font-weight: 700;
+      color: var(--teal2); background: #E1F5EE;
+      padding: 4px 10px; border-radius: 6px; white-space: nowrap; margin-top: 2px;
+    }
+    .pub-year-badge.new { color: #92400E; background: #FEF3C7; }
+    .pub-year-badge.prep { color: var(--muted); background: var(--light); }
+    .pub-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.5; }
+    .pub-journal { font-size: 13px; color: var(--muted); font-style: italic; }
+    .pub-tag {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+    }
+    .tag-review { background: #FEF3C7; color: #92400E; }
+    .tag-accepted { background: #D1FAE5; color: #065F46; }
+
+    /* ── GRANTS ── */
+    .grants-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 14px; }
+    .grant-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 20px; border-left: 3px solid var(--gold);
+    }
+    .grant-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 6px; line-height: 1.5; }
+    .grant-meta { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .grant-amount { font-size: 14px; font-weight: 700; color: var(--gold); margin-top: 8px; }
+
+    /* ── PROJECTS ── */
+    .project-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px;
+      border-left: 4px solid var(--teal);
+      transition: box-shadow 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .proj-badge {
+      display: inline-block; background: #E1F5EE; color: #0F6E56;
+      font-size: 10px; font-weight: 700; padding: 3px 10px;
+      border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;
+    }
+    .project-card h3 { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .project-card p { font-size: 14px; line-height: 1.75; color: var(--muted); margin-bottom: 10px; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+    .tech-tag {
+      font-size: 11px; font-weight: 600; padding: 3px 10px;
+      background: var(--light); color: var(--navy2); border-radius: 4px;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .btn {
-      display: inline-block; background: #2A7B8C; color: white;
-      padding: 14px 28px; border-radius: 4px; text-decoration: none;
-      font-weight: bold; font-size: 1em; margin: 8px 6px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; padding: 8px 18px;
+      border-radius: 6px; transition: all 0.15s;
     }
-    .btn:hover { background: #1B3A5C; }
-    .btn-gold { background: #E8A838; color: #1B3A5C; }
-    .btn-gold:hover { background: #c9901f; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal2); }
+    .btn-outline { border: 1.5px solid var(--teal); color: var(--teal); }
+    .btn-outline:hover { background: var(--teal); color: var(--white); }
 
-    /* Colab badges */
-    .notebook-list { list-style: none; padding: 0; }
-    .notebook-list li { padding: 12px 0; border-bottom: 1px solid #ddd; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .notebook-list li:last-child { border-bottom: none; }
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
+    .skill-group h4 { font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-item {
+      font-size: 12px; padding: 4px 11px;
+      background: var(--light); border: 1px solid var(--border);
+      color: var(--text); border-radius: 4px;
+    }
 
-    footer { background: #1B3A5C; color: #ccc; text-align: center; padding: 30px; font-size: 0.9em; }
-    footer a { color: #E8A838; }
+    /* ── HONORS ── */
+    .honors-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 10px; }
+    .honor-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; background: var(--off);
+      border: 1px solid var(--border); border-radius: 8px;
+    }
+    .honor-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+    .honor-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .honor-org { font-size: 12px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+    .c-card {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 18px 20px;
+    }
+    .c-icon {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(232,168,56,0.15); border: 1px solid rgba(232,168,56,0.3);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .c-icon svg { width: 18px; height: 18px; }
+    .c-label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+    .c-val { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0A1A2E;
+      color: rgba(255,255,255,0.35);
+      text-align: center; padding: 28px;
+      font-size: 12px; letter-spacing: 0.2px;
+    }
+    footer a { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      .hero { padding: 48px 20px 40px; }
+      .hero-inner { flex-direction: column; gap: 24px; align-items: flex-start; }
+      .section { padding: 48px 20px; }
+      .stats-inner { padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
 
-<!-- ── HEADER ── -->
-<header>
-  <h1>🧬 MoleculeXR</h1>
-  <p>An interactive virtual reality toolkit for molecular dynamics — bringing drug discovery research into undergraduate chemistry</p>
-  <br>
-  <a class="btn btn-gold" href="https://github.com/anchikam1/MoleculeXR">View on GitHub</a>
-  <a class="btn" href="#notebooks">Open Notebooks</a>
-</header>
-
 <!-- ── NAV ── -->
 <nav>
-  <a href="#about">About</a>
-  <a href="#materials">Materials</a>
-  <a href="#notebooks">Notebooks</a>
-  <a href="#contact">Contact</a>
+  <div class="nav-logo">Anna K. Manukyan <span>Ph.D.</span></div>
+  <div class="nav-links">
+    <a href="#research">Research</a>
+    <a href="#career">Career</a>
+    <a href="#publications">Publications</a>
+    <a href="#grants">Grants</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
 
-<!-- ── ABOUT ── -->
-<section id="about">
-  <h2>About MoleculeXR</h2>
-  <p>MoleculeXR is a complete open-source course-based undergraduate research experience (CURE) where students use interactive molecular dynamics in virtual reality (iMD-VR) to investigate how drug molecules bind to HTLV-1 protease — a virus with no approved treatment.</p>
-  <p>Students run simulations, analyze hydrogen bonds, write Python, and present original research findings. No prior programming or biochemistry required. Everything runs in a web browser.</p>
-  <p>Associated manuscript under review at <em>Journal of College Science Teaching</em>.</p>
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrap">
+      <div class="avatar">AM</div>
+    </div>
+    <div>
+      <div class="credentials">Associate Professor · Computational Chemist · STEM Innovator</div>
+      <h1>Anna K. Manukyan, Ph.D.</h1>
+      <div class="position">Department of Natural Sciences · CUNY Hostos Community College &nbsp;|&nbsp; CUNY Leadership & Innovation Fellow 2025–2026</div>
+      <p class="bio">Computational molecular biophysicist and educator with 20+ years of research experience spanning synthetic nucleic acids, antimicrobial peptides, viral proteases, and membrane biophysics. Pioneering the integration of virtual reality molecular dynamics into undergraduate research curricula to democratize access to authentic scientific inquiry.</p>
+      <div class="hero-badges">
+        <span class="hbadge">Molecular Dynamics</span>
+        <span class="hbadge">Peptide Nucleic Acids</span>
+        <span class="hbadge">HTLV-1 Protease</span>
+        <span class="hbadge">VR in STEM</span>
+        <span class="hbadge">CURE Design</span>
+        <span class="hbadge">NIH Visiting Scientist</span>
+        <span class="hbadge">CUNY Leadership Fellow</span>
+      </div>
+      <div class="hero-links">
+        <a class="hlink hlink-primary" href="https://github.com/anchikam1/MoleculeXR">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          MoleculeXR
+        </a>
+        <a class="hlink hlink-secondary" href="https://github.com/anchikam1">
+          GitHub
+        </a>
+        <a class="hlink hlink-secondary" href="mailto:amanukyan@hostos.cuny.edu">
+          Contact
+        </a>
+        <a class="hlink hlink-secondary" href="https://orcid.org/0000-0002-9117-4406">
+          ORCID
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <div class="card-grid">
-    <div class="card">
-      <h3>🥽 Virtual Reality</h3>
-      <p>Students physically interact with molecular dynamics simulations using iMD-VR (Narupa platform)</p>
-    </div>
-    <div class="card">
-      <h3>🐍 Python Notebooks</h3>
-      <p>5 Google Colab notebooks — zero installation, runs in any browser</p>
-    </div>
-    <div class="card">
-      <h3>🔬 Real Research</h3>
-      <p>Open scientific question, real trajectory data, original findings presented at a research symposium</p>
-    </div>
-    <div class="card">
-      <h3>📖 Fully Scaffolded</h3>
-      <p>Student primer, literature packet, proposal and manuscript templates, 6 assessment rubrics</p>
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Publications</div></div>
+    <div class="stat"><div class="stat-num">35+</div><div class="stat-label">Presentations</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Grants as PI</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Students Mentored</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Years Research</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Journal Reviewer Roles</div></div>
+  </div>
+</div>
+
+<!-- ── RESEARCH ── -->
+<section class="section" id="research">
+  <div class="section-inner">
+    <div class="sh"><div class="sh-line"></div><h2>Research Interests</h2></div>
+    <div class="research-grid">
+      <div class="r-card">
+        <div class="r-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h4>Molecular Dynamics Simulations</h4>
+        <p>Large-scale physics-based simulations of biomolecular systems using CHARMM, GROMACS, and NAMD to investigate structure–function relationships in drug discovery and antimicrobial research.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h16a1 1 0 00.707-1.707L20 11.586V8a6 6 0 00-6-6H10z"/><path d="M9 21a3 3 0 006 0"/></svg>
+        </div>
+        <h4>Synthetic Nucleic Acids & PNAs</h4>
+        <p>Computational characterization of chirality-driven structural and binding properties of peptide nucleic acid analogs for antisense therapeutics and gene modulation applications.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Antimicrobial Peptides & Defensins</h4>
+        <p>Membrane simulation studies of human defensins and phospholipase A2 to elucidate mechanisms of antimicrobial activity and interfacial binding dynamics.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <h4>HTLV-1 Protease Inhibitor Design</h4>
+        <p>Structure-based computational design and characterization of small molecule inhibitors targeting HTLV-1 aspartic protease — an essential viral enzyme with no approved therapeutic agents.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h4>Virtual Reality in STEM Education</h4>
+        <p>Developing and assessing iMD-VR tools (Narupa platform) for teaching molecular dynamics interactively, investigating effects on spatial reasoning, conceptual learning, and research identity.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>CURE Pedagogy & STEM Equity</h4>
+        <p>Designing course-based undergraduate research experiences that expand authentic research access for first-generation and underrepresented students through scalable computational frameworks.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── MATERIALS ── -->
-<section id="materials">
-  <h2>Supplementary Materials</h2>
-  <p>All materials are free and openly licensed (CC BY 4.0). Download any file directly from the repository.</p>
-
-  <div class="card-grid">
-    <div class="card"><h3>S1 — Protease Primer</h3><p>15-page student background guide using only Gen Chem II concepts</p></div>
-    <div class="card"><h3>S2 — Literature Packet</h3><p>5 open-access articles with guided reading questions</p></div>
-    <div class="card"><h3>S4 — Proposal Template</h3><p>Structured 1-page research proposal with rubric</p></div>
-    <div class="card"><h3>S5 — Assessment Rubrics</h3><p>6 rubrics covering all graded components</p></div>
-    <div class="card"><h3>S6 — Writing Templates</h3><p>ACS manuscript template + 48×36" poster template</p></div>
-    <div class="card"><h3>S7 — Instructor Guide</h3><p>Complete 15-week implementation guide with troubleshooting</p></div>
+<!-- ── CAREER ── -->
+<section class="section section-alt" id="career">
+  <div class="section-inner">
+    <div class="sh"><div class="sh-line"></div><h2>Academic & Research Career</h2></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+      <div>
+        <p style="font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:20px;">Academic Appointments</p>
+        <div class="timeline">
+          <div class="tl-item featured">
+            <div class="tl-date">2025–2026</div>
+            <div class="tl-title">CUNY Leadership & Innovation Fellow</div>
+            <div class="tl-org">CUNY Office of Career & Industry Partnerships</div>
+            <div class="tl-desc">Leading development of the CUNY Faculty Hub — a 25-campus digital platform for career-connected learning across the CUNY system.</div>
+          </div>
+          <div class="tl-item featured">
+            <div class="tl-date">2021–Present</div>
+            <div class="tl-title">Associate Professor of Chemistry</div>
+            <div class="tl-org">CUNY Hostos Community College</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2014–2021</div>
+            <div class="tl-title">Assistant Professor of Chemistry</div>
+            <div class="tl-org">CUNY Hostos Community College</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2012–2014</div>
+            <div class="tl-title">Adjunct Assistant Professor</div>
+            <div class="tl-org">Manhattan College, NY</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:20px;">Research Appointments</p>
+        <div class="timeline">
+          <div class="tl-item featured">
+            <div class="tl-date">2021–2024</div>
+            <div class="tl-title">Visiting Scientist</div>
+            <div class="tl-org">NIH – NIDDK, Synthetic Bioactive Molecules Section, Bethesda, MD</div>
+            <div class="tl-desc">Independent computational research program on synthetic nucleic acids and sequence-dependent binding properties.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2010–2012</div>
+            <div class="tl-title">Postdoctoral Research Associate</div>
+            <div class="tl-org">City College of New York (CUNY) — Dept. of Chemistry</div>
+            <div class="tl-desc">MD simulations of membrane-binding antimicrobial peptides; CHARMM implicit membrane model development.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2008–2010</div>
+            <div class="tl-title">Postdoctoral Scientist</div>
+            <div class="tl-org">University of Chicago — Institute for Biophysical Dynamics</div>
+            <div class="tl-desc">Computational quantum chemistry of interfacial polymerization in aromatic polyamide membranes.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2003–2008</div>
+            <div class="tl-title">Graduate Research Assistant</div>
+            <div class="tl-org">Old Dominion University — Ph.D. in Biomedical Sciences</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <br>
-  <a class="btn" href="https://github.com/anchikam1/MoleculeXR/tree/main/student_materials">Download Student Materials</a>
-  <a class="btn" href="https://github.com/anchikam1/MoleculeXR/tree/main/instructor_materials">Download Instructor Materials</a>
 </section>
 
-<!-- ── NOTEBOOKS ── -->
-<section id="notebooks">
-  <h2>Python Notebooks — Open in Google Colab</h2>
-  <p>Click any badge to open the notebook directly in Google Colab. No account or installation required.</p>
+<!-- ── PUBLICATIONS ── -->
+<section class="section" id="publications">
+  <div class="section-inner">
+    <div class="sh"><div class="sh-line"></div><h2>Publications</h2></div>
 
-  <ul class="notebook-list">
-    <li>
-      <span><strong>Notebook 1</strong> — Python & Data Analysis (Weeks 2–3)</span>
-      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_1_Colab_DataAnalysis.ipynb">
-        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
-      </a>
-    </li>
-    <li>
-      <span><strong>Notebook 2</strong> — Molecular Data & PDB Files (Week 4)</span>
-      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_2_MolecularData_PDB.ipynb">
-        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
-      </a>
-    </li>
-    <li>
-      <span><strong>Notebook 3</strong> — Lysozyme RMSD Dress Rehearsal (Weeks 5–6)</span>
-      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_3_Lysozyme_RMSD.ipynb">
-        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
-      </a>
-    </li>
-    <li>
-      <span><strong>Notebook 4</strong> — Hydrogen Bond Analysis (Weeks 6–7)</span>
-      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_4_HydrogenBondAnalysis.ipynb">
-        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
-      </a>
-    </li>
-    <li>
-      <span><strong>Notebook 5</strong> — Full HTLV-1 Research Pipeline (Weeks 9–11)</span>
-      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_5_HTLV1_Pipeline.ipynb">
-        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
-      </a>
-    </li>
-  </ul>
+    <div class="pub-item">
+      <span class="pub-year-badge prep">In prep</span>
+      <div>
+        <div class="pub-title">Chirality-Driven Enhancements in PNA Binding: Structural Insights and Applications</div>
+        <div class="pub-journal">Manukyan, A.K., Appella, D., Contreras, F. — In preparation</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge new">2026</span>
+      <div>
+        <div class="pub-title">Mechanistic Insights into Human Defensin Antimicrobial Activity from Membrane Simulations</div>
+        <div class="pub-journal">Journal of Membrane Biology — Springer Nature, 2026</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge new">2026</span>
+      <div>
+        <div class="pub-title">Building Career-Ready Skills with Virtual Reality Molecular Dynamics <span class="pub-tag tag-accepted">Accepted</span></div>
+        <div class="pub-journal">Journal of College Science Teaching, 2026</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2020</span>
+      <div>
+        <div class="pub-title">Structural Aspects and Activation Mechanism of Human Secretory Group IIA Phospholipase</div>
+        <div class="pub-journal">European Biophysics Journal, 2020</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2017</span>
+      <div>
+        <div class="pub-title">Structural Characteristics of Cyclopentane-Modified Nucleic Acids from Molecular Dynamics Simulations</div>
+        <div class="pub-journal">Structural Chemistry, 2017</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2015</span>
+      <div>
+        <div class="pub-title">Development of Force Field Parameters for Cyclopentane-Modified Peptide Nucleic Acids</div>
+        <div class="pub-journal">Theoretical Chemistry Accounts, 2015</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2011</span>
+      <div>
+        <div class="pub-title">Computational Studies of Interfacial Binding Dynamics of Phospholipase A2</div>
+        <div class="pub-journal">Manukyan, A.K., Lazaridis, T. — Biophysical Journal, 2011</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2008</span>
+      <div>
+        <div class="pub-title">Highly Stereoselective Ring Expansion Reactions</div>
+        <div class="pub-journal">Ribelin, T., Katz, C., et al. — Angewandte Chemie International Edition, 2008</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2008</span>
+      <div>
+        <div class="pub-title">Non-Bonded, Attractive Cation–π Interactions</div>
+        <div class="pub-journal">Katz, C., Ribelin, T., et al. — Journal of Organic Chemistry, 2008</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-year-badge">2006</span>
+      <div>
+        <div class="pub-title">The Effect of Solvent on Stereoselectivity</div>
+        <div class="pub-journal">Manukyan, A.K., Poutsma, J. — Journal of Molecular Structure: THEOCHEM, 2006</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-top:16px;">Reviewer for: Journal of Molecular Modeling · Computational and Theoretical Chemistry · Journal of Physical Chemistry · Current Organic Chemistry · Current Pharmaceutical Biotechnology</p>
+  </div>
+</section>
+
+<!-- ── GRANTS ── -->
+<section class="section section-dark" id="grants">
+  <div class="section-inner">
+    <div class="sh sh-dark"><div class="sh-line"></div><h2>Grants & Sponsored Programs</h2></div>
+    <div class="grants-grid">
+      <div class="grant-card">
+        <div class="grant-title">Virtual Reality Meets Drug Design: Identification of Potent Inhibitors Against HTLV-I Protease</div>
+        <div class="grant-meta">Research in the Classroom Grant · CUNY Office of Research · PI · 2025–2026</div>
+        <div class="grant-amount">$10,000</div>
+      </div>
+      <div class="grant-card">
+        <div class="grant-title">Advancing HTLV-I Therapeutics: Integrating Molecular Dynamics and Structure-Based Inhibitor Design</div>
+        <div class="grant-meta">HRC ADELANTE Grant · PI · 2025–2026</div>
+        <div class="grant-amount">$10,000</div>
+      </div>
+      <div class="grant-card">
+        <div class="grant-title">Unlocking Advanced Gene Modulation: Computational Analysis of Chirality-Enriched PNA Analogs</div>
+        <div class="grant-meta">HRC ADELANTE Grant · PI · 2024–2025</div>
+        <div class="grant-amount">$10,000</div>
+      </div>
+      <div class="grant-card">
+        <div class="grant-title">Exploring Enhanced Gene Modulation: Computational Insights into Chirality-Enhanced PNA Analogs</div>
+        <div class="grant-meta">PSC-CUNY Award TRADB (Cycle 55) · PI · 2024–2025</div>
+        <div class="grant-amount">$6,000</div>
+      </div>
+      <div class="grant-card">
+        <div class="grant-title">Investigation of the Influence of Chirality on Stability and Binding Affinity of PNA/DNA and PNA/RNA Complexes</div>
+        <div class="grant-meta">PSC-CUNY Award TRADB (Cycle 54) · PI · 2023–2024</div>
+        <div class="grant-amount">$6,000</div>
+      </div>
+      <div class="grant-card">
+        <div class="grant-title">Computational Studies of Constrained Chiral Peptide Nucleic Acid Analogues</div>
+        <div class="grant-meta">CUNY Community College Research Grant · PI · 2017–2018</div>
+        <div class="grant-amount">$10,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="section section-alt" id="projects">
+  <div class="section-inner">
+    <div class="sh"><div class="sh-line"></div><h2>Featured Project</h2></div>
+    <div class="project-card">
+      <span class="proj-badge">Active · Open Source</span>
+      <h3>MoleculeXR — Interactive VR Molecular Dynamics CURE</h3>
+      <p>An open-source toolkit integrating interactive molecular dynamics in virtual reality (iMD-VR) into a General Chemistry II course-based undergraduate research experience. Students investigate how HTLV-1 protease inhibitor scaffolds affect polyproline loop conformational dynamics using Narupa iMD-VR, Python trajectory analysis, and collaborative research workflows — starting with no prior programming or biochemistry background.</p>
+      <p>Funded by CUNY Research in the Classroom Grant and HRC ADELANTE Grant. Manuscript accepted at <em>Journal of College Science Teaching</em>, 2026.</p>
+      <div class="tech-tags">
+        <span class="tech-tag">Narupa iMD-VR</span>
+        <span class="tech-tag">MDAnalysis</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Google Colab</span>
+        <span class="tech-tag">GROMACS</span>
+        <span class="tech-tag">HTLV-1 Protease</span>
+        <span class="tech-tag">CURE Pedagogy</span>
+        <span class="tech-tag">CC BY 4.0</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/anchikam1/MoleculeXR">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub Repository
+        </a>
+        <a class="btn btn-outline" href="https://anchikam1.github.io/MoleculeXR">
+          Project Website
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="sh"><div class="sh-line"></div><h2>Technical Proficiencies</h2></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Simulation Software</h4>
+        <div class="skill-list">
+          <span class="skill-item">CHARMM</span><span class="skill-item">GROMACS</span>
+          <span class="skill-item">NAMD</span><span class="skill-item">Gaussian</span>
+          <span class="skill-item">VMD</span><span class="skill-item">Narupa iMD-VR</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Programming & Data</h4>
+        <div class="skill-list">
+          <span class="skill-item">Python</span><span class="skill-item">NumPy / SciPy</span>
+          <span class="skill-item">Pandas</span><span class="skill-item">Matplotlib</span>
+          <span class="skill-item">Scikit-learn</span><span class="skill-item">SQL</span>
+          <span class="skill-item">Fortran</span><span class="skill-item">Shell/Unix</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Scientific Analysis</h4>
+        <div class="skill-list">
+          <span class="skill-item">MDAnalysis</span><span class="skill-item">PCA / Multivariate</span>
+          <span class="skill-item">Time-series analysis</span>
+          <span class="skill-item">Machine learning</span>
+          <span class="skill-item">LaTeX</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Education Technology</h4>
+        <div class="skill-list">
+          <span class="skill-item">ALEKS</span><span class="skill-item">Brightspace</span>
+          <span class="skill-item">Canvas</span><span class="skill-item">Google Colab</span>
+          <span class="skill-item">Jupyter</span><span class="skill-item">GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HONORS ── -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="sh"><div class="sh-line"></div><h2>Selected Honors & Fellowships</h2></div>
+    <div class="honors-list">
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">Faculty Leadership & Innovation Fellow</div><div class="honor-org">CUNY OCIP · 2025–2026</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">CUNY Academy William Stewart Travel Award</div><div class="honor-org">CUNY · 2025, 2018</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">TechConnect World Innovation Conference Travel Award</div><div class="honor-org">TechConnect · 2025</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">Career Success Fellowship</div><div class="honor-org">CUNY Office of Transformation · 2023–2024</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">Georgetown University Medical Center Scholarship</div><div class="honor-org">2021–2024</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">Faculty Publication Fellowship</div><div class="honor-org">CUNY Office of Diversity · 2019–2020</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">TSRC Workshop on Protein Dynamics Travel Award</div><div class="honor-org">École de Physique des Houches · 2018</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">Data Science Fellowship</div><div class="honor-org">The Data Incubator · 2015</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">NSF/QEM Faculty Early Career Development Travel Award</div><div class="honor-org">QEM Network · 2015</div></div>
+      </div>
+      <div class="honor-item">
+        <div class="honor-dot"></div>
+        <div><div class="honor-title">Dominion Scholarship Award</div><div class="honor-org">Old Dominion University · 2003–2008</div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ── CONTACT ── -->
-<section id="contact">
-  <h2>Contact & Citation</h2>
-  <p>For questions about adoption, adaptation, or collaboration, contact:</p>
-  <p><strong>Anna K. Manukyan, Ph.D.</strong><br>
-  Department of Natural Sciences<br>
-  <a href="mailto:amanukyan@hostos.cuny.edu">amanukyan@hostos.cuny.edu</a></p>
-
-  <br>
-  <p><strong>If you use these materials, please cite:</strong></p>
-  <p style="background:#f4f6f8; padding:16px; border-left:4px solid #E8A838; font-family:monospace; font-size:0.9em;">
-    Manukyan, A. K. Interactive Molecular Dynamics in Virtual Reality: A CURE Framework for General Chemistry II. <em>J. Coll. Sci. Teach.</em> 2026, in press.
-  </p>
+<section class="section section-dark" id="contact">
+  <div class="section-inner">
+    <div class="sh sh-dark"><div class="sh-line"></div><h2>Contact</h2></div>
+    <p style="color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:28px;max-width:560px;">Open to research collaboration, CURE adoption inquiries, invited talks, and connections with educators and scientists working on computational chemistry, VR in STEM, or career-connected learning.</p>
+    <div class="contact-grid">
+      <div class="c-card">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8A838" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div><div class="c-label">Email</div><div class="c-val">amanukyan@hostos.cuny.edu</div></div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8A838" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        </div>
+        <div><div class="c-label">GitHub</div><div class="c-val">github.com/anchikam1</div></div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8A838" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div><div class="c-label">ORCID</div><div class="c-val">0000-0002-9117-4406</div></div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8A838" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div><div class="c-label">Location</div><div class="c-val">CUNY Hostos Community College · Bronx, NY</div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- ── FOOTER ── -->
 <footer>
-  <p>MoleculeXR is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp;|&nbsp;
-  <a href="https://github.com/anchikam1/MoleculeXR">GitHub Repository</a></p>
+  Anna K. Manukyan, Ph.D. · Associate Professor of Chemistry · CUNY Hostos Community College ·
+  <a href="https://github.com/anchikam1">github.com/anchikam1</a>
 </footer>
 
 </body>
