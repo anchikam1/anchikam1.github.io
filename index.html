@@ -55,14 +55,7 @@
       max-width:980px; margin:0 auto;
       display:flex; gap:44px; align-items:flex-start;
     }
-    .avatar {
-      width:92px; height:92px; border-radius:50%; flex-shrink:0;
-      background:linear-gradient(140deg, #3D7EBD 0%, #2A5F8F 100%);
-      display:flex; align-items:center; justify-content:center;
-      font-size:28px; font-weight:700; color:#fff;
-      border:3px solid var(--accent-lt);
-      box-shadow:0 0 0 5px var(--accent-lt);
-    }
+    .avatar-wrap { flex-shrink:0; width:200px; }
     .eyebrow {
       font-size:11px; font-weight:600; color:var(--accent);
       text-transform:uppercase; letter-spacing:1.2px; margin-bottom:7px;
@@ -171,7 +164,101 @@
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="avatar">AM</div>
+    <div class="avatar-wrap">
+      <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" style="width:200px;height:240px;display:block;">
+        <defs>
+          <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3D7EBD" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#3D7EBD" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#5A8A7A" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#5A8A7A" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softshadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#3D7EBD" flood-opacity="0.2"/>
+          </filter>
+        </defs>
+
+        <!-- Background glow circles -->
+        <circle cx="100" cy="120" r="90" fill="url(#glow1)"/>
+
+        <!-- ── HELIX BACKBONE (protein-like) ── -->
+        <!-- Ribbon left strand -->
+        <path d="M 62 40 C 50 60, 72 80, 58 100 C 44 120, 68 140, 54 160 C 40 180, 64 200, 52 218"
+              stroke="#3D7EBD" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
+        <!-- Ribbon right strand -->
+        <path d="M 138 40 C 150 60, 128 80, 142 100 C 156 120, 132 140, 146 160 C 160 180, 136 200, 148 218"
+              stroke="#5A8A7A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
+
+        <!-- Rungs connecting the two strands (base pairs) -->
+        <line x1="62" y1="40"  x2="138" y2="40"  stroke="#9DCDEE" stroke-width="1.5" opacity="0.6"/>
+        <line x1="56" y1="58"  x2="144" y2="58"  stroke="#9DCDEE" stroke-width="1.5" opacity="0.5"/>
+        <line x1="68" y1="76"  x2="132" y2="76"  stroke="#9DCDEE" stroke-width="1.5" opacity="0.6"/>
+        <line x1="58" y1="94"  x2="142" y2="94"  stroke="#9DCDEE" stroke-width="1.5" opacity="0.5"/>
+        <line x1="54" y1="112" x2="146" y2="112" stroke="#9DCDEE" stroke-width="1.5" opacity="0.6"/>
+        <line x1="66" y1="130" x2="134" y2="130" stroke="#9DCDEE" stroke-width="1.5" opacity="0.5"/>
+        <line x1="56" y1="148" x2="144" y2="148" stroke="#9DCDEE" stroke-width="1.5" opacity="0.6"/>
+        <line x1="52" y1="166" x2="148" y2="166" stroke="#9DCDEE" stroke-width="1.5" opacity="0.5"/>
+        <line x1="62" y1="184" x2="138" y2="184" stroke="#9DCDEE" stroke-width="1.5" opacity="0.6"/>
+        <line x1="54" y1="202" x2="146" y2="202" stroke="#9DCDEE" stroke-width="1.5" opacity="0.5"/>
+
+        <!-- ── FLOATING MOLECULE CLUSTER (top right) ── -->
+        <!-- Bonds -->
+        <line x1="155" y1="32" x2="175" y2="48" stroke="#C5DCF0" stroke-width="1.8"/>
+        <line x1="175" y1="48" x2="168" y2="68" stroke="#C5DCF0" stroke-width="1.8"/>
+        <line x1="175" y1="48" x2="190" y2="62" stroke="#C5DCF0" stroke-width="1.8"/>
+        <line x1="155" y1="32" x2="140" y2="22" stroke="#C5DCF0" stroke-width="1.8"/>
+        <!-- Atoms -->
+        <circle cx="155" cy="32" r="7"  fill="#3D7EBD" opacity="0.85"/>
+        <circle cx="175" cy="48" r="9"  fill="#2A5F8F" opacity="0.9"/>
+        <circle cx="168" cy="68" r="5"  fill="#5A8A7A" opacity="0.8"/>
+        <circle cx="190" cy="62" r="5"  fill="#3D7EBD" opacity="0.75"/>
+        <circle cx="140" cy="22" r="5"  fill="#9DCDEE" opacity="0.8"/>
+
+        <!-- ── FLOATING MOLECULE CLUSTER (bottom left) ── -->
+        <line x1="28" y1="175" x2="18" y2="155" stroke="#C5DCF0" stroke-width="1.8"/>
+        <line x1="28" y1="175" x2="14" y2="188" stroke="#C5DCF0" stroke-width="1.8"/>
+        <line x1="28" y1="175" x2="42" y2="192" stroke="#C5DCF0" stroke-width="1.8"/>
+        <line x1="42" y1="192" x2="36" y2="210" stroke="#C5DCF0" stroke-width="1.8"/>
+        <circle cx="28"  cy="175" r="8"  fill="#3D7EBD" opacity="0.8"/>
+        <circle cx="18"  cy="155" r="5"  fill="#9DCDEE" opacity="0.75"/>
+        <circle cx="14"  cy="188" r="4"  fill="#5A8A7A" opacity="0.7"/>
+        <circle cx="42"  cy="192" r="6"  fill="#2A5F8F" opacity="0.8"/>
+        <circle cx="36"  cy="210" r="4"  fill="#9DCDEE" opacity="0.7"/>
+
+        <!-- ── ATOM NODES on helix strands ── -->
+        <circle cx="62"  cy="40"  r="5.5" fill="#3D7EBD" opacity="0.9"/>
+        <circle cx="138" cy="40"  r="5.5" fill="#5A8A7A" opacity="0.9"/>
+        <circle cx="58"  cy="94"  r="5"   fill="#3D7EBD" opacity="0.85"/>
+        <circle cx="142" cy="94"  r="5"   fill="#5A8A7A" opacity="0.85"/>
+        <circle cx="54"  cy="148" r="5.5" fill="#3D7EBD" opacity="0.9"/>
+        <circle cx="144" cy="148" r="5.5" fill="#5A8A7A" opacity="0.9"/>
+        <circle cx="62"  cy="184" r="4.5" fill="#3D7EBD" opacity="0.8"/>
+        <circle cx="138" cy="184" r="4.5" fill="#5A8A7A" opacity="0.8"/>
+
+        <!-- ── CENTRAL BINDING SITE NODE ── -->
+        <circle cx="100" cy="120" r="18" fill="#EBF3FB" stroke="#3D7EBD" stroke-width="1.8" filter="url(#softshadow)"/>
+        <circle cx="100" cy="120" r="11" fill="#C5DCF0" opacity="0.7"/>
+        <circle cx="100" cy="120" r="5"  fill="#3D7EBD" opacity="0.85"/>
+        <!-- orbital ring -->
+        <ellipse cx="100" cy="120" rx="28" ry="10" fill="none" stroke="#9DCDEE" stroke-width="0.8" opacity="0.5" transform="rotate(-20 100 120)"/>
+        <ellipse cx="100" cy="120" rx="28" ry="10" fill="none" stroke="#9DCDEE" stroke-width="0.8" opacity="0.4" transform="rotate(40 100 120)"/>
+
+        <!-- ── TRAJECTORY TRAIL (MD simulation dots) ── -->
+        <circle cx="170" cy="100" r="2.5" fill="#9DCDEE" opacity="0.6"/>
+        <circle cx="178" cy="112" r="2"   fill="#9DCDEE" opacity="0.5"/>
+        <circle cx="182" cy="125" r="1.8" fill="#9DCDEE" opacity="0.4"/>
+        <circle cx="179" cy="138" r="2"   fill="#9DCDEE" opacity="0.35"/>
+        <circle cx="172" cy="148" r="1.5" fill="#9DCDEE" opacity="0.3"/>
+
+        <!-- Small orbiting electrons -->
+        <circle cx="100" cy="96"  r="2" fill="#3D7EBD" opacity="0.5"/>
+        <circle cx="122" cy="120" r="2" fill="#3D7EBD" opacity="0.5"/>
+        <circle cx="100" cy="144" r="2" fill="#3D7EBD" opacity="0.5"/>
+        <circle cx="78"  cy="120" r="2" fill="#3D7EBD" opacity="0.5"/>
+      </svg>
+    </div>
     <div>
       <div class="eyebrow">Computational Chemist · Molecular Biophysicist</div>
       <h1>Anna K. Manukyan, Ph.D.</h1>
@@ -204,9 +291,9 @@
 
 <div class="stat-strip">
   <div class="stat-inner">
-    <div class="stat-cell"><div class="stat-n">10+</div><div class="stat-l">Publications</div></div>
+    <div class="stat-cell"><div class="stat-n">12+</div><div class="stat-l">Publications</div></div>
     <div class="stat-cell"><div class="stat-n">35+</div><div class="stat-l">Presentations</div></div>
-    <div class="stat-cell"><div class="stat-n">7</div><div class="stat-l">Grants as PI</div></div>
+    <div class="stat-cell"><div class="stat-n">10+</div><div class="stat-l">Grants as PI</div></div>
     <div class="stat-cell"><div class="stat-n">20+</div><div class="stat-l">Students Mentored</div></div>
     <div class="stat-cell"><div class="stat-n">20+</div><div class="stat-l">Years Research</div></div>
   </div>
