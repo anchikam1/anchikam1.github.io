@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoleculeXR — Interactive VR Molecular Dynamics CURE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #2d2d2d; }
+
+    /* Header */
+    header {
+      background: #1B3A5C;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    header h1 { font-size: 3em; margin-bottom: 10px; }
+    header p  { font-size: 1.3em; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+
+    /* Nav */
+    nav {
+      background: #2A7B8C;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 14px;
+    }
+    nav a { color: white; text-decoration: none; font-weight: bold; font-size: 1em; }
+    nav a:hover { text-decoration: underline; }
+
+    /* Sections */
+    section { padding: 60px 40px; max-width: 900px; margin: 0 auto; }
+    h2 { color: #1B3A5C; font-size: 1.8em; margin-bottom: 16px; border-bottom: 3px solid #E8A838; padding-bottom: 8px; }
+    p  { line-height: 1.7; margin-bottom: 14px; font-size: 1.05em; }
+
+    /* Cards */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card { background: #f4f6f8; border-left: 4px solid #2A7B8C; padding: 20px; border-radius: 4px; }
+    .card h3 { color: #1B3A5C; margin-bottom: 8px; }
+    .card p  { font-size: 0.95em; margin: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; background: #2A7B8C; color: white;
+      padding: 14px 28px; border-radius: 4px; text-decoration: none;
+      font-weight: bold; font-size: 1em; margin: 8px 6px;
+    }
+    .btn:hover { background: #1B3A5C; }
+    .btn-gold { background: #E8A838; color: #1B3A5C; }
+    .btn-gold:hover { background: #c9901f; }
+
+    /* Colab badges */
+    .notebook-list { list-style: none; padding: 0; }
+    .notebook-list li { padding: 12px 0; border-bottom: 1px solid #ddd; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .notebook-list li:last-child { border-bottom: none; }
+
+    footer { background: #1B3A5C; color: #ccc; text-align: center; padding: 30px; font-size: 0.9em; }
+    footer a { color: #E8A838; }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <h1>🧬 MoleculeXR</h1>
+  <p>An interactive virtual reality toolkit for molecular dynamics — bringing drug discovery research into undergraduate chemistry</p>
+  <br>
+  <a class="btn btn-gold" href="https://github.com/anchikam1/MoleculeXR">View on GitHub</a>
+  <a class="btn" href="#notebooks">Open Notebooks</a>
+</header>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#materials">Materials</a>
+  <a href="#notebooks">Notebooks</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <h2>About MoleculeXR</h2>
+  <p>MoleculeXR is a complete open-source course-based undergraduate research experience (CURE) where students use interactive molecular dynamics in virtual reality (iMD-VR) to investigate how drug molecules bind to HTLV-1 protease — a virus with no approved treatment.</p>
+  <p>Students run simulations, analyze hydrogen bonds, write Python, and present original research findings. No prior programming or biochemistry required. Everything runs in a web browser.</p>
+  <p>Associated manuscript under review at <em>Journal of College Science Teaching</em>.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🥽 Virtual Reality</h3>
+      <p>Students physically interact with molecular dynamics simulations using iMD-VR (Narupa platform)</p>
+    </div>
+    <div class="card">
+      <h3>🐍 Python Notebooks</h3>
+      <p>5 Google Colab notebooks — zero installation, runs in any browser</p>
+    </div>
+    <div class="card">
+      <h3>🔬 Real Research</h3>
+      <p>Open scientific question, real trajectory data, original findings presented at a research symposium</p>
+    </div>
+    <div class="card">
+      <h3>📖 Fully Scaffolded</h3>
+      <p>Student primer, literature packet, proposal and manuscript templates, 6 assessment rubrics</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── MATERIALS ── -->
+<section id="materials">
+  <h2>Supplementary Materials</h2>
+  <p>All materials are free and openly licensed (CC BY 4.0). Download any file directly from the repository.</p>
+
+  <div class="card-grid">
+    <div class="card"><h3>S1 — Protease Primer</h3><p>15-page student background guide using only Gen Chem II concepts</p></div>
+    <div class="card"><h3>S2 — Literature Packet</h3><p>5 open-access articles with guided reading questions</p></div>
+    <div class="card"><h3>S4 — Proposal Template</h3><p>Structured 1-page research proposal with rubric</p></div>
+    <div class="card"><h3>S5 — Assessment Rubrics</h3><p>6 rubrics covering all graded components</p></div>
+    <div class="card"><h3>S6 — Writing Templates</h3><p>ACS manuscript template + 48×36" poster template</p></div>
+    <div class="card"><h3>S7 — Instructor Guide</h3><p>Complete 15-week implementation guide with troubleshooting</p></div>
+  </div>
+
+  <br>
+  <a class="btn" href="https://github.com/anchikam1/MoleculeXR/tree/main/student_materials">Download Student Materials</a>
+  <a class="btn" href="https://github.com/anchikam1/MoleculeXR/tree/main/instructor_materials">Download Instructor Materials</a>
+</section>
+
+<!-- ── NOTEBOOKS ── -->
+<section id="notebooks">
+  <h2>Python Notebooks — Open in Google Colab</h2>
+  <p>Click any badge to open the notebook directly in Google Colab. No account or installation required.</p>
+
+  <ul class="notebook-list">
+    <li>
+      <span><strong>Notebook 1</strong> — Python & Data Analysis (Weeks 2–3)</span>
+      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_1_Colab_DataAnalysis.ipynb">
+        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
+      </a>
+    </li>
+    <li>
+      <span><strong>Notebook 2</strong> — Molecular Data & PDB Files (Week 4)</span>
+      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_2_MolecularData_PDB.ipynb">
+        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
+      </a>
+    </li>
+    <li>
+      <span><strong>Notebook 3</strong> — Lysozyme RMSD Dress Rehearsal (Weeks 5–6)</span>
+      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_3_Lysozyme_RMSD.ipynb">
+        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
+      </a>
+    </li>
+    <li>
+      <span><strong>Notebook 4</strong> — Hydrogen Bond Analysis (Weeks 6–7)</span>
+      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_4_HydrogenBondAnalysis.ipynb">
+        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
+      </a>
+    </li>
+    <li>
+      <span><strong>Notebook 5</strong> — Full HTLV-1 Research Pipeline (Weeks 9–11)</span>
+      <a href="https://colab.research.google.com/github/anchikam1/MoleculeXR/blob/main/notebooks/Notebook_5_HTLV1_Pipeline.ipynb">
+        <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <h2>Contact & Citation</h2>
+  <p>For questions about adoption, adaptation, or collaboration, contact:</p>
+  <p><strong>Anna K. Manukyan, Ph.D.</strong><br>
+  Department of Natural Sciences<br>
+  <a href="mailto:amanukyan@hostos.cuny.edu">amanukyan@hostos.cuny.edu</a></p>
+
+  <br>
+  <p><strong>If you use these materials, please cite:</strong></p>
+  <p style="background:#f4f6f8; padding:16px; border-left:4px solid #E8A838; font-family:monospace; font-size:0.9em;">
+    Manukyan, A. K. Interactive Molecular Dynamics in Virtual Reality: A CURE Framework for General Chemistry II. <em>J. Coll. Sci. Teach.</em> 2026, in press.
+  </p>
+</section>
+
+<footer>
+  <p>MoleculeXR is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp;|&nbsp;
+  <a href="https://github.com/anchikam1/MoleculeXR">GitHub Repository</a></p>
+</footer>
+
+</body>
+</html>
